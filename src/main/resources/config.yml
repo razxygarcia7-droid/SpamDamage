@@ -1,0 +1,46 @@
+# ╔══════════════════════════════════════╗
+# ║         SpamDamage Config            ║
+# ║  Más CPS = Más daño. Spam gana.      ║
+# ╚══════════════════════════════════════╝
+
+# ¿Eliminar el cooldown de ataque de 1.9+?
+# true = combate como 1.8 (recomendado con este plugin)
+disable-attack-cooldown: true
+
+# Ventana de tiempo en milisegundos para medir el CPS
+# 1000ms = mide los clicks del último segundo
+cps-window-ms: 1000
+
+# ─── RANGOS DE DAÑO POR CPS ───────────────────────────────────
+# El multiplicador se aplica al daño base del arma
+# Ejemplo: espada de hierro hace 6 daño. Con x2.0 hará 12.
+#
+# CPS 1-4   → Cooldown/Trigger lento  → penalización
+# CPS 5-8   → Semi-spam               → bonus leve
+# CPS 9-12  → Spam decente            → buen bonus
+# CPS 13-16 → Spam rápido             → gran bonus
+# CPS 17+   → Butterfly/Jitter        → máximo daño
+
+damage-tiers:
+  # CPS mínimo: multiplicador
+  1: 0.6      # 1-4 CPS: cooldown lento, 60% del daño base
+  5: 1.0      # 5-8 CPS: normal
+  9: 1.5      # 9-12 CPS: +50% daño
+  13: 2.2     # 13-16 CPS: +120% daño
+  17: 3.0     # 17-20 CPS: triple daño
+  21: 3.5     # 21+ CPS: máximo (posible con butterfly/jitter)
+
+# Daño máximo absoluto (en medios corazones) para evitar instakill
+# 20 = 10 corazones. Pon 0 para sin límite.
+max-damage-cap: 18
+
+# Mensaje que ve el jugador al pegar mostrando su CPS y multiplicador
+# Pon '' para desactivarlo
+hit-message: '&7[&eCPS: {cps}&7] &c+{bonus}% daño'
+
+# Mostrar partículas de fuego al pegar con alto CPS
+# En servidores con BoxPvP masivo se recomienda poner en false para reducir lag
+high-cps-particles: true
+
+# CPS mínimo para que aparezcan las partículas (solo aplica si high-cps-particles: true)
+particles-cps-threshold: 13

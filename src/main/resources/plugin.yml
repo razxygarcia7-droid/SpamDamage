@@ -1,0 +1,17 @@
+name: SpamDamage
+version: ${project.version}
+main: me.spamboss.spamdamage.SpamDamage
+api-version: 1.20
+description: Aumenta el daño basado en el CPS del jugador. Más spam = más daño.
+authors: [SpamBoss]
+
+commands:
+  spamdamage:
+    description: Comando principal del plugin
+    usage: /spamdamage <reload|stats>
+    aliases: [sd]
+
+permissions:
+  spamdamage.admin:
+    description: Acceso a comandos de administración
+    default: op
